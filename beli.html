@@ -21,8 +21,8 @@ button{padding:10px 18px;border-radius:12px;border:1px solid #38bdf8;background:
 <div id="done"><b>Pembayaran berhasil.</b><span id="code"></span><button id="cp" type="button">Salin kode</button><p style="margin-top:12px">Simpan kode ini sebagai bukti pembelian dan kunci akses.</p><button type="button" class="back" id="home">Kembali ke web</button></div>
 </main>
 <script>
+const API=(/\.vercel\.app$/.test(location.hostname)||/^(localhost|127\.0\.0\.1)$/.test(location.hostname))?'':'https://aslbworks.vercel.app';
 const DB='https://aslb-189b4-default-rtdb.asia-southeast1.firebasedatabase.app';
-const API=(/\.vercel\.app$/.test(location.hostname)||/^(localhost|127\.0\.0\.1)$/.test(location.hostname))?'':'https://aslbwork.vercel.app';
 const $=i=>document.getElementById(i);let P={},LE='';
 const say=(t,bad)=>{$('msg').textContent=t;$('msg').style.color=bad?'#fca5a5':'#a7f3d0'};
 const ok=()=>$('n').value.trim().length>1&&/^\S+@\S+\.\S+$/.test($('e').value.trim());
@@ -40,7 +40,7 @@ $('home').onclick=goHome;
 $('cp').onclick=()=>{navigator.clipboard&&navigator.clipboard.writeText($('code').textContent);$('cp').textContent='Tersalin'};
 (async()=>{
  const J=u=>fetch(u).then(r=>r.json()).catch(()=>null);
- const [c,pr,pj]=await Promise.all([J(API+'/api/config'),J(DB+'/products.json'),J(DB+'/profile/projects.json')]);
+ const [c,pr,pj]=await Promise.all([J(API+''/api/config'),J(DB+'/products.json'),J(DB+'/profile/projects.json')]);
  if(!c||c.error){say('Server pembayaran belum aktif. Pastikan folder api sudah diunggah ke GitHub dan sudah di-deploy.',1);return}
  $('nm').textContent=c.name;
  if(pr&&!pr.error)Object.keys(pr).forEach(k=>{const p=pr[k];if(p&&p.active!==false&&Number(p.price)>0)P[k]={name:String(p.name),price:Number(p.price),desc:p.desc||''}});
