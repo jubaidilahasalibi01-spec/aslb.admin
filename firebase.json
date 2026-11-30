@@ -2,6 +2,10 @@
   "hosting": {
     "target": "aswdesk",
     "public": ".",
-    "ignore": ["firebase.json", "**/.*", "**/node_modules/**"]
+    "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+    "headers": [
+      {"source": "/", "headers": [{"key": "Cache-Control", "value": "no-cache"}]},
+      {"source": "**/*.html", "headers": [{"key": "Cache-Control", "value": "no-cache"}]}
+    ]
   }
 }
