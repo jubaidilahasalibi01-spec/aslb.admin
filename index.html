@@ -1023,7 +1023,7 @@ select.pmI{border-color:rgba(214,232,247,.55)!important}
  var el=document.getElementById('introSplash');if(!el)return;
  try{var d=JSON.parse(localStorage.getItem('portfolio_jubaidilah_v2')||'null');
   if(d&&d.name)document.getElementById('inName').textContent=String(d.name).toUpperCase();
-  if(d&&d.tagline)document.getElementById('inTag').textContent=String(d.tagline)}catch(e){}
+  if(d&&d.tagline)document.getElementById('inTag').textContent=String(d.tagline).replace(/^[#\s]+/,'')}catch(e){}
  var box=document.getElementById('inStars'),h='',i;
  for(i=0;i<22;i++){h+='<span class="tw'+(i%2?' g':'')+'" style="left:'+(Math.random()*100).toFixed(1)+'%;top:'+(Math.random()*100).toFixed(1)+'%;--d:'+(2+Math.random()*3).toFixed(1)+'s;--w:'+(Math.random()*2.5).toFixed(1)+'s"></span>'}
  box.innerHTML=h;
