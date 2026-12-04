@@ -7122,5 +7122,56 @@ html.vidOpen :not(#tourOv):not(#tourOv *):not(#cnOv):not(#cnOv *),
 html.vidOpen :not(#tourOv):not(#tourOv *):not(#cnOv):not(#cnOv *)::before,
 html.vidOpen :not(#tourOv):not(#tourOv *):not(#cnOv):not(#cnOv *)::after{animation-play-state:paused!important}
 </style>
+<script id="blockSync">
+(function(){
+if(typeof MODE==='undefined'||MODE!=='admin'||typeof BLK==='undefined')return;
+var started=false,bl={},lm={},gotB=false,gotL=false,t0=window.toggleBlock,u0=window.unblockUid,d0=window.delBlocked;
+var SUF=/ \(otomatis\)$/;
+function live(){return !!(BK.live&&BK.db&&BK.auth&&BK.auth.currentUser&&BK.auth.currentUser.email&&!BK.T)}
+function TS(){return firebase.database.ServerValue.TIMESTAMP}
+function nm(u,fb){var o=BLK.get();if(o[u])return String(o[u]).replace(SUF,'');var t=(typeof threadsCache!=='undefined'?threadsCache:[]).find(function(x){return x.uid===u});return t?t.name:(fb||'Pengirim')}
+function recompute(){
+ if(!(gotB&&gotL))return;
+ var S={};
+ Object.keys(bl).forEach(function(u){S[u]=nm(u,bl[u]&&bl[u].n)});
+ Object.keys(lm).forEach(function(u){if(lm[u]&&lm[u].s>=2&&!S[u])S[u]=nm(u)+' (otomatis)'});
+ if(!LS.getItem('pf_blk_sync')){
+  var loc=BLK.get(),add={};
+  Object.keys(loc).forEach(function(u){if(!S[u]){S[u]=String(loc[u]).replace(SUF,'');add['blocked/'+u]={t:TS(),by:'owner',n:S[u].slice(0,60)}}});
+  LS.setItem('pf_blk_sync','1');
+  if(Object.keys(add).length)BK.db.ref().update(add).catch(function(){LS.removeItem('pf_blk_sync')});
+ }
+ BLK.set(S);try{renderInbox()}catch(e){}
+}
+function start(){
+ if(started||!live())return started;started=true;
+ BK.db.ref('blocked').on('value',function(s){bl=s.val()||{};gotB=true;recompute()},function(){});
+ BK.db.ref('lim').on('value',function(s){lm=s.val()||{};gotL=true;recompute()},function(){});
+ return true;
+}
+var iv=setInterval(function(){if(start())clearInterval(iv)},500);
+function warn(){try{alert('Blokir hanya tersimpan di layar ini. Pasang aturan database yang baru agar pengunjung benar-benar tidak bisa mengirim.')}catch(e){}}
+window.toggleBlock=async function(uid,skip){
+ var id=(typeof uid==='string'&&uid)?uid:(typeof curThread!=='undefined'?curThread:null);
+ if(!id)return t0.apply(this,arguments);
+ var was=!!BLK.get()[id];await t0.apply(this,arguments);var now=!!BLK.get()[id];
+ if(was===now||!live())return;
+ try{
+  if(now){await BK.db.ref('blocked/'+id).set({t:TS(),by:'owner',n:String(BLK.get()[id]||'').replace(SUF,'').slice(0,60)})}
+  else{var m={};m['blocked/'+id]=null;m['lim/'+id]=null;await BK.db.ref().update(m)}
+ }catch(e){warn()}
+};
+window.unblockUid=async function(uid){
+ var r=u0.apply(this,arguments);
+ if(!live())return r;
+ try{var m={};m['blocked/'+uid]=null;m['lim/'+uid]=null;await BK.db.ref().update(m)}catch(e){warn()}
+ return r;
+};
+window.delBlocked=async function(uid){
+ var name=BLK.get()[uid];await d0.apply(this,arguments);
+ if(name!==undefined&&BLK.get()[uid]===undefined){var o=BLK.get();o[uid]=name;BLK.set(o);try{renderInbox()}catch(e){}}
+};
+})();
+</script>
 </body>
 </html>
