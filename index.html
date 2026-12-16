@@ -7275,7 +7275,7 @@ html body .tchat button[onclick*="sendReply"]{background:linear-gradient(135deg,
  function list(){var L=$('threadList');if(!L)return;L.querySelectorAll('button[onclick*="openThread"]').forEach(function(b){var m=/openThread\('([^']*)'\)/.exec(b.getAttribute('onclick')||'');if(!m)return;var u=photoOf(m[1]),av=b.firstElementChild;if(!av||!u)return;if(av.dataset.pu!==u){av.dataset.pu=u;av.innerHTML=img(u);av.classList.add('avPh')}})}
  function head(){var a=$('threadAvatar');if(!a)return;var u=photoOf(typeof curThread!=='undefined'?curThread:null);if(u&&(a.dataset.pu!==u||!a.querySelector('img'))){a.dataset.pu=u;a.innerHTML=img(u)}}
  function blk(){var L=$('blockedList');if(!L)return;L.querySelectorAll('.bkCard').forEach(function(c){var b=c.querySelector('.un'),m=b&&/unblockUid\('([^']*)'\)/.exec(b.getAttribute('onclick')||'');if(!m)return;var u=photoOf(m[1]),av=c.querySelector('.av');if(u&&av&&av.dataset.pu!==u){av.dataset.pu=u;av.innerHTML=img(u)}})}
- function trcap(){var bar=document.querySelector('.trBar');if(!bar||bar.querySelector('.trCap'))return;var s=document.createElement('span');s.className='trCap';s.textContent='Menerjemahkan pesan pengunjung dan pratinjau balasan Anda secara otomatis. Pilih arah bahasa di samping.';bar.appendChild(s)}
+ function trcap(){var bar=document.querySelector('.trBar');if(!bar||bar.querySelector('.trCap'))return;var s=document.createElement('span');s.className='trCap';s.textContent='Pesan masuk dan balasan diterjemahkan otomatis.';bar.appendChild(s)}
  function normStatus(){['displayBadge','displayStatus'].forEach(function(id){var e=$(id);if(!e)return;var t=e.textContent,n=t.replace(/\s*\/\s*/g,' atau ');if(n!==t)e.textContent=n})}
  var CAP={displayFocus:'Bidang yang sedang saya dalami',displayCardLoc:'Domisili saya saat ini',displayStatus:'Ketersediaan saya saat ini'};
  function caps(){Object.keys(CAP).forEach(function(id){var e=$(id);if(!e)return;var card=e.closest('div.relative.overflow-hidden');if(!card)return;var lab=card.querySelector('p');if(!lab)return;var c=card.querySelector('.stCap');if(!c){c=document.createElement('small');c.className='stCap';lab.insertAdjacentElement('afterend',c)}if(c.textContent!==CAP[id])c.textContent=CAP[id]})}
@@ -7783,6 +7783,16 @@ html body #displayProjectsGrid .pjRow>.pjc::after,html body .pjc::after{content:
   linear-gradient(45deg,transparent calc(50% + .3px),#797aec calc(50% + .3px),#a5a8f6 calc(50% + 2.6px),transparent calc(50% + 2.6px)) left bottom/var(--ch) var(--ch) no-repeat,
   linear-gradient(315deg,transparent calc(50% + .3px),#797aec calc(50% + .3px),#a5a8f6 calc(50% + 2.6px),transparent calc(50% + 2.6px)) right bottom/var(--ch) var(--ch) no-repeat;
  background-origin:border-box}
+</style>
+<style id="trCompact">
+/* Panel terjemah admin: kecil & rapi, tidak menutupi papan chat */
+html body .trBar,html body #dashboard .trBar{gap:4px 10px!important;margin:3px 4px 4px!important;padding:5px 10px!important;border-radius:14px!important}
+html body .trSw{gap:7px!important;font-size:11px!important}
+html body .trSw i{width:32px!important;height:19px!important}
+html body .trSw i:after{top:2px!important;left:2px!important;width:13px!important;height:13px!important}
+html body .trSw input:checked+i:after{left:15px!important}
+html body .trSel{min-height:0!important;padding:3px 24px 3px 10px!important;font-size:11px!important;background-position:right 9px center,0 0!important}
+html body .trCap{font-size:9.5px!important;line-height:1.3!important;margin-top:0!important;opacity:.85}
 </style>
 </body>
 </html>
